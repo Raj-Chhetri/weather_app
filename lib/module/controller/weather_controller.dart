@@ -17,8 +17,14 @@ class WeatherController extends GetxController{
       isLoading.value = true;
       error.value = '';
 
-      weather.value = await service.getWeather(cityName);
-      forecasts.value = await service.getForecast(cityName);
+      final results = await Future.wait([
+        service.getWeather(cityName), // 3
+        service.getForecast(cityName) // 2
+      ]);
+
+      weather.value = results[0] as Weather;
+      forecasts.value = results[1] as List<Forecast>;
+
     } catch(e){
       error.value = e.toString();
       print(error.value);
