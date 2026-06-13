@@ -12,7 +12,7 @@ class Weather {
   factory Weather.fromJson(Map<String, dynamic> json) {
     return Weather(
       cityName: json["name"], 
-      temperature: json["main"]["temp"], 
+      temperature: (json["main"]["temp"] as num).toDouble(), 
       condition: json["weather"][0]["main"],
     );
   }
